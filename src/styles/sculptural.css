@@ -1,0 +1,68 @@
+@layer tokens {
+  .sculptural-preview {
+    --header-height: 5.25rem;
+    --sculpture-ground: color-mix(in oklch, var(--color-night) 76%, black);
+    --sculpture-floor: color-mix(in oklch, var(--color-night) 90%, var(--color-carbon));
+    --sculpture-warm-light: color-mix(in oklch, var(--color-ivory) 88%, white);
+    --sculpture-metal: color-mix(in oklch, var(--color-silver) 34%, var(--color-white-metal));
+    --sculpture-height: clamp(35rem, 70svh, 48rem);
+    --sculpture-scene-width: 69%;
+    --sculpture-copy-width: 47%;
+    --sculpture-display: clamp(3.75rem, 5.8vw, 7.1rem);
+    --sculpture-serif-scale: 1.34em;
+    --sculpture-descriptor-size: 1rem;
+    --sculpture-tracking: 0.36em;
+    --sculpture-stand-in-width: 73%;
+    --sculpture-stand-in-height: 80%;
+    --sculpture-controls-bottom: 2.75rem;
+    --sculpture-note-title: clamp(2rem, 4vw, 4rem);
+    --sculpture-note-space: clamp(2rem, 4vw, 4rem);
+    --sculpture-left-fade: linear-gradient(90deg, transparent, black 15%);
+    --sculpture-floor-fade: linear-gradient(transparent, var(--sculpture-ground));
+    --sculpture-floor-fade-height: 18%;
+  }
+}
+@layer components {
+  .sculptural-preview { background: var(--sculpture-ground); }
+  .sculpture-header { position: relative; background: var(--color-night); border-bottom: none; }
+  .sculpture-hero { position: relative; min-height: var(--sculpture-height); isolation: isolate; overflow: clip; display: flex; align-items: center; }
+  .sculpture-scene { position: absolute; inset: 0 0 0 auto; width: var(--sculpture-scene-width); height: 100%; mask-image: var(--sculpture-left-fade); }
+  .sculpture-scene::after { content: ""; position: absolute; inset: auto 0 0; height: var(--sculpture-floor-fade-height); background: var(--sculpture-floor-fade); pointer-events: none; }
+  .sculpture-canvas { display: block; width: 100%; height: 100%; }
+  .sculpture-still { position: absolute; inset: 0; display: grid; place-items: center; }
+  .sculpture-still svg { width: var(--sculpture-stand-in-width); max-height: var(--sculpture-stand-in-height); }
+  .sculpture-stop--light { stop-color: var(--color-white-metal); }
+  .sculpture-stop--mid { stop-color: var(--color-silver); }
+  .sculpture-stop--dark { stop-color: var(--color-metal-shadow); }
+  .sculpture-still__depth { fill: var(--color-metal-shadow); }
+  .sculpture-copy { position: relative; z-index: 2; width: var(--sculpture-copy-width); margin-left: var(--spacing-page); padding-block: var(--spacing-xl); pointer-events: none; }
+  .sculpture-copy h1 { font-size: var(--sculpture-display); font-weight: 650; line-height: 0.98; letter-spacing: var(--tracking-display); }
+  .sculpture-copy h1 em { font-family: var(--font-serif); font-size: var(--sculpture-serif-scale); font-weight: 500; line-height: 0.8; }
+  .sculpture-copy h1 > span { display: block; margin-top: var(--spacing-large); padding-left: var(--spacing-small); font-family: var(--font-sans); font-size: var(--sculpture-descriptor-size); font-weight: 500; letter-spacing: var(--sculpture-tracking); line-height: 1.5; text-transform: uppercase; }
+  .sculpture-copy > p { margin-top: var(--spacing-xl); color: var(--color-muted-dark); font-size: var(--text-editorial); }
+  .sculpture-controls { position: absolute; z-index: 3; bottom: var(--sculpture-controls-bottom); inset-inline: var(--spacing-page); display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-body); }
+  .sculpture-toggle, .sculpture-explore, .sculpture-preview-note a { display: inline-flex; align-items: center; min-height: var(--target-size); font-size: var(--text-small); }
+  .sculpture-toggle { gap: var(--spacing-small); color: var(--color-muted-dark); }
+  .sculpture-toggle:hover { color: var(--color-white-metal); }
+  .sculpture-explore { margin-left: auto; text-decoration: underline; }
+  .sculpture-preview-note { background: var(--color-ivory); color: var(--color-ink); --focus-color: var(--color-ink); padding: var(--sculpture-note-space) var(--spacing-page); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-large); }
+  .sculpture-preview-note h2 { font-size: var(--sculpture-note-title); line-height: 1; font-weight: 600; letter-spacing: var(--tracking-display); }
+  .sculpture-preview-note p { font-size: var(--text-small); margin-top: var(--spacing-body); }
+  .sculpture-preview-note a { gap: var(--spacing-body); }
+  .sculpture-preview-note small { flex-basis: 100%; font-size: var(--text-label); color: var(--color-muted-light); }
+}
+@layer utilities {
+  @media (max-width: 52rem) {
+    .sculptural-preview { --sculpture-height: 38rem; --sculpture-display: clamp(2.75rem, 6.5vw, 4rem); --sculpture-copy-width: 48%; --sculpture-scene-width: 67%; }
+  }
+  @media (max-width: 36rem) {
+    .sculptural-preview { --header-height: 8rem; --sculpture-height: 48rem; --sculpture-display: clamp(3rem, 12vw, 4.5rem); --sculpture-copy-width: auto; --sculpture-scene-width: 100%; --sculpture-left-fade: none; --sculpture-controls-bottom: 1.5rem; }
+    .sculpture-hero { display: block; }
+    .sculpture-copy { padding-top: var(--spacing-xl); padding-bottom: 0; margin-inline: var(--spacing-page); }
+    .sculpture-copy h1 > span { font-size: var(--text-small); margin-top: var(--spacing-medium); }
+    .sculpture-copy > p { font-size: var(--text-small); margin-top: var(--spacing-medium); }
+    .sculpture-scene { top: auto; bottom: var(--spacing-xl); height: 54%; }
+    .sculpture-preview-note { gap: var(--spacing-medium); }
+  }
+  @media (prefers-reduced-motion: reduce) { .sculpture-toggle { display: none; } }
+}

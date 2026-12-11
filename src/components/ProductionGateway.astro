@@ -1,0 +1,21 @@
+---
+import { productionIdentity, seriesDestination, studioContent } from "../data/studio";
+import { approvedTrailer } from "../data/trailer";
+import TrailerPlayer from "./TrailerPlayer.astro";
+
+interface Props { production: "divine" | "blitches"; title: string; showPending?: boolean; }
+const { production, title, showPending = true } = Astro.props;
+const content = studioContent.productions[production];
+const website = seriesDestination(content.website);
+const trailer = approvedTrailer(content.trailer);
+---
+
+{(content.logline || trailer || website || showPending) && <div class="production-gateway">
+  {content.logline && <p class="production-gateway__logline">{content.logline}</p>}
+  {trailer && <TrailerPlayer trailer={trailer} title={title} slug={productionIdentity[production].slug} />}
+  {website ? (
+    <a class="production-gateway__link" href={website} aria-label={`Explore the series: ${title}`}>Explore the series</a>
+  ) : showPending ? (
+    <p class="production-gateway__pending">Series website forthcoming</p>
+  ) : null}
+</div>}

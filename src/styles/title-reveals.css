@@ -1,0 +1,32 @@
+@layer tokens {
+  .title-reveal {
+    --reveal-type-duration: 0.01;
+    --reveal-type-stagger: 0.052;
+    --reveal-line-duration: 0.72;
+    --reveal-line-stagger: 0.16;
+    --reveal-line-offset: 110;
+    --reveal-word-duration: 0.44;
+    --reveal-word-stagger: 0.12;
+    --reveal-start: 85%;
+    --reveal-mask-block: 0.14em;
+    --reveal-mask-inline: 0.07em;
+    --reveal-accessible-size: 0.0625rem;
+  }
+}
+
+@layer components {
+  .title-reveal { position: relative; }
+  .title-reveal__accessible { position: absolute; width: var(--reveal-accessible-size); height: var(--reveal-accessible-size); padding: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+  .title-reveal__visual { display: block; }
+  .title-reveal__line { display: block; padding: var(--reveal-mask-block) var(--reveal-mask-inline); margin: calc(var(--reveal-mask-block) * -1) calc(var(--reveal-mask-inline) * -1); }
+  .title-reveal__line > [data-reveal-unit] { display: block; }
+  .title-reveal__word { display: inline-block; }
+  .title-reveal:is([data-reveal-state="ready"], [data-reveal-state="playing"]) .title-reveal__line { overflow: hidden; }
+  .title-reveal[data-reveal-state="playing"] [data-reveal-unit] { will-change: opacity; }
+  .title-reveal[data-text-reveal="lines"][data-reveal-state="playing"] [data-reveal-unit] { will-change: transform; }
+
+  @media (prefers-reduced-motion: reduce), print {
+    .title-reveal [data-reveal-unit] { opacity: 1 !important; transform: none !important; }
+    .title-reveal .title-reveal__line { overflow: visible !important; }
+  }
+}

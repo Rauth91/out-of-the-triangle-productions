@@ -1,0 +1,10 @@
+---
+import "../styles/title-reveals.css";
+interface Props { id: string; text: string; mode: "type" | "lines" | "words"; }
+const { id, text, mode } = Astro.props;
+---
+
+<h2 id={id} class="title-reveal" data-text-reveal={mode}>
+  <span class="title-reveal__accessible">{text}</span>
+  <span class="title-reveal__visual" aria-hidden="true">{mode === "type" ? [...text].map(letter => <span data-reveal-unit>{letter}</span>) : <slot />}</span>
+</h2>

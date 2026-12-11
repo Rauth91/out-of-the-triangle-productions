@@ -1,0 +1,23 @@
+---
+import { approvedTrailer, type Trailer } from "../data/trailer";
+import "../styles/trailer-player.css";
+interface Props { trailer: Trailer; title: string; deferred?: boolean; }
+const { title, deferred = false } = Astro.props;
+const trailer = approvedTrailer(Astro.props.trailer)!;
+---
+
+<div class="trailer-media" data-trailer-media>
+  <video class="trailer-media__video" controls playsinline preload="none" crossorigin="anonymous" aria-label={`${title}: trailer`} src={deferred ? undefined : trailer.src} data-src={deferred ? trailer.src : undefined}>
+    <track kind="captions" src={deferred ? undefined : trailer.captions.src} data-src={deferred ? trailer.captions.src : undefined} srclang={trailer.captions.language} label={trailer.captions.label} default />
+    Your browser does not support video. Use the video file link or read the transcript below.
+  </video>
+  <p class="trailer-media__status" role="status" aria-live="polite" data-trailer-status>Use the video controls to start playback.</p>
+  <p class="trailer-media__caption-error" role="status" data-caption-error hidden>Captions could not load. The descriptive transcript is available below.</p>
+  <div class="trailer-media__extras">
+    <a href={trailer.src}>Open video file</a>
+    <details>
+      <summary>Read descriptive transcript</summary>
+      <p class="trailer-media__transcript">{trailer.transcript}</p>
+    </details>
+  </div>
+</div>

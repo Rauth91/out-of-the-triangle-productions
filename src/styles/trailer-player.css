@@ -1,0 +1,40 @@
+@layer tokens {
+  :root {
+    --trailer-width: 70rem;
+    --trailer-inset: clamp(1rem, 3vw, 2.5rem);
+    --trailer-edge: 1rem;
+    --trailer-heading: clamp(1.5rem, 3vw, 2.75rem);
+    --trailer-meta: 0.875rem;
+    --trailer-ratio: 16 / 9;
+    --trailer-video-height: 62dvh;
+    --trailer-backdrop: color-mix(in oklch, var(--color-night) 96%, transparent);
+    --trailer-measure: 68ch;
+    --trailer-heading-track: -0.035em;
+    --trailer-sr-size: 0.0625rem;
+    --trailer-sr-margin: -0.0625rem;
+  }
+}
+
+@layer components {
+  .trailer-player__trigger { display: inline-flex; align-items: center; min-height: var(--target-size); font-size: var(--text-body); text-decoration: underline; }
+  .trailer-player__accessible { position: absolute; width: var(--trailer-sr-size); height: var(--trailer-sr-size); padding: 0; margin: var(--trailer-sr-margin); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .trailer-dialog { width: min(var(--trailer-width), calc(100% - var(--trailer-edge) * 2)); max-width: none; max-height: calc(100dvh - var(--trailer-edge) * 2); margin: auto; padding: var(--trailer-inset); border: 0; background: var(--color-carbon); color: var(--color-ivory); overflow: auto; overscroll-behavior: contain; }
+  .trailer-dialog:not([open]) { display: none; }
+  .trailer-dialog::backdrop { background: var(--trailer-backdrop); }
+  html:has(.trailer-dialog[open]) { overflow: hidden; }
+  .trailer-dialog__header { display: flex; justify-content: space-between; align-items: start; gap: var(--spacing-medium); margin-bottom: var(--spacing-medium); }
+  .trailer-dialog__header h2, .trailer-page h1 { font-size: var(--trailer-heading); font-weight: 550; line-height: 1.15; letter-spacing: var(--trailer-heading-track); overflow-wrap: anywhere; }
+  .trailer-dialog__header h2 span { display: block; margin-top: var(--spacing-small); font-size: var(--trailer-meta); font-weight: 400; letter-spacing: normal; color: var(--color-muted-dark); }
+  .trailer-dialog__close { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: var(--target-size); padding-inline: var(--spacing-body); font-size: var(--trailer-meta); color: var(--color-night); background: var(--color-ivory); }
+  .trailer-media__video { display: block; width: 100%; aspect-ratio: var(--trailer-ratio); max-height: var(--trailer-video-height); object-fit: contain; background: var(--color-night); }
+  .trailer-media__status, .trailer-media__caption-error { margin-top: var(--spacing-body); color: var(--color-muted-dark); font-size: var(--trailer-meta); line-height: 1.5; }
+  .trailer-media__status { min-height: 1.5em; }
+  .trailer-media__extras { display: flex; flex-wrap: wrap; gap: var(--spacing-small) var(--spacing-large); margin-top: var(--spacing-small); align-items: start; }
+  .trailer-media__extras > a, .trailer-media summary { display: inline-flex; align-items: center; min-height: var(--target-size); font-size: var(--trailer-meta); text-decoration: underline; }
+  .trailer-media details { flex: 1 1 auto; }
+  .trailer-media summary { display: list-item; align-content: center; }
+  .trailer-media__transcript { max-width: var(--trailer-measure); margin-top: var(--spacing-body); font-size: var(--text-body); line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; }
+  .trailer-page { max-width: var(--trailer-width); margin-inline: auto; padding: var(--spacing-large) var(--spacing-page); }
+  .trailer-page__back { display: inline-flex; align-items: center; min-height: var(--target-size); margin-bottom: var(--spacing-large); font-size: var(--text-body); text-decoration: underline; }
+  .trailer-page h1 { margin-bottom: var(--spacing-medium); }
+}

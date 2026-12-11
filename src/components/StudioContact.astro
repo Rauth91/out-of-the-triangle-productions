@@ -1,0 +1,33 @@
+---
+import { businessDestination, studioContent } from "../data/studio";
+import TitleReveal from "./TitleReveal.astro";
+import "../styles/studio-content.css";
+const emailLink = businessDestination(studioContent.businessEmail);
+---
+
+<footer id="contact" class="studio-contact" aria-labelledby="contact-title">
+  <div class="studio-contact__inner">
+    <div class="studio-contact__lead">
+      <TitleReveal id="contact-title" text="Let’s start a conversation." mode="words"><span class="title-reveal__word" data-reveal-unit>Let’s</span>{" "}<span class="title-reveal__word" data-reveal-unit>start</span><br /><em><span class="title-reveal__word" data-reveal-unit>a</span>{" "}<span class="title-reveal__word" data-reveal-unit>conversation.</span></em></TitleReveal>
+      <div class="studio-contact__enquiries">
+        <h3>Studio enquiries</h3>
+        <p>Get in touch with Out of the Triangle Productions.</p>
+        {emailLink ? (
+          <a class="studio-contact__email" href={emailLink}>{studioContent.businessEmail}</a>
+        ) : (
+          <p class="studio-contact__pending">The public business email will be added here before launch.</p>
+        )}
+      </div>
+    </div>
+    <div class="studio-contact__closing">
+      <a class="studio-contact__brand" href="#top" aria-label="Out of the Triangle Productions, back to top">
+        <svg class="footer-mark" viewBox="0 0 140 124" aria-hidden="true"><path d="M7 117 70 7l63 110H94L70 75l-24 42Z" /></svg>
+        <span>Out of the Triangle<span>Productions</span></span>
+      </a>
+      <nav aria-label="Footer navigation">
+        <a href="#productions">Productions</a><a href="#studio">Studio</a><a href="#people">People</a><a href="#top">Back to top</a>
+      </nav>
+      <p class="studio-contact__disclaimer">Website preview. Stock motion and AI concept imagery.<br />Production details, team profiles and contact information await approval.</p>
+    </div>
+  </div>
+</footer>

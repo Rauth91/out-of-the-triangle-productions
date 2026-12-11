@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TrailerMedia from "../../components/TrailerMedia.astro";
+import { productionIdentity, studioContent } from "../../data/studio";
+import { approvedTrailer, type Trailer } from "../../data/trailer";
+
+export function getStaticPaths() {
+  return (Object.keys(productionIdentity) as Array<keyof typeof productionIdentity>).flatMap(key => {
+    const trailer = approvedTrailer(studioContent.productions[key].trailer);
+    const identity = productionIdentity[key];
+    return trailer ? [{ params: { production: identity.slug }, props: { trailer, title: identity.title } }] : [];
+  });
+}
+
+interface Props { trailer: Trailer; title: string; }
+const { trailer, title } = Astro.props;
+---
+
+<BaseLayout title={`${title} · Trailer · Out of the Triangle`} description={`Watch the ${title} trailer, with captions and a descriptive transcript.`}>
+  <main class="trailer-page" id="main-content" tabindex="-1">
+    <a class="trailer-page__back" href="/#productions">Back to productions</a>
+    <h1>{title}: trailer</h1>
+    <TrailerMedia trailer={trailer} title={title} />
+  </main>
+  <script src="../../scripts/trailer-player.ts"></script>
+</BaseLayout>

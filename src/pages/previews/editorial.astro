@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import coast from "../../../outputs/concept-imagery/coast-concept.png";
+import woodland from "../../../outputs/concept-imagery/woodland-concept.png";
+import poster from "../../../outputs/hero-motion/coast-poster.jpg";
+import "../../styles/editorial.css";
+const mark = "M500 22 978 850H664L500 567 336 850H22ZM500 62 55 830H324L500 526 676 830H945Z";
+---
+<BaseLayout title="Out of the Triangle · Editorial preview" description="An independent film and television studio. A separate editorial homepage concept with two production features.">
+  <div class="edition" id="top">
+    <header class="edition-header">
+      <a class="edition-brand" href="#top" aria-label="Out of the Triangle Productions, top">
+        <svg viewBox="0 0 1000 880" aria-hidden="true"><path d={mark} fill-rule="evenodd" /></svg>
+        <span>Out of the Triangle<br />Productions</span>
+      </a>
+      <nav aria-label="Primary navigation"><a href="#productions">Productions</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section class="edition-hero" aria-labelledby="edition-title" data-motion="still">
+        <div class="edition-film" aria-hidden="true">
+          <Image src={poster} alt="" widths={[640, 1280, 1920]} sizes="100vw" format="webp" quality={80} loading="eager" fetchpriority="high" />
+          <video class="edition-video" data-src="/media/coast-loop.mp4" muted loop playsinline preload="none" tabindex="-1"></video>
+        </div>
+        <div class="edition-ident" aria-hidden="true">
+          <div class="edition-mark">
+            <svg viewBox="0 0 1000 880"><path d={mark} fill-rule="evenodd" /></svg>
+          </div>
+        </div>
+        <h1 class="edition-title" id="edition-title"><span class="edition-title__first">Out of the</span><span class="edition-title__last">Triangle</span><span class="edition-title__descriptor">Productions</span></h1>
+        <div class="edition-hero-foot"><div><p>Independent film<br />&amp; television.</p><p class="edition-footage-note">Placeholder footage</p></div><button class="edition-motion" type="button" hidden><span data-motion-icon aria-hidden="true">Ⅱ</span><span data-motion-label>Pause film</span></button></div>
+      </section>
+      <section class="edition-productions" id="productions" aria-labelledby="edition-work-title">
+        <header class="edition-work-head"><h2 id="edition-work-title">Productions</h2></header>
+        <div class="edition-slate">
+          <article class="edition-project edition-project--divine" id="divine-intervention">
+            <figure class="edition-art edition-art--divine">
+              <div class="edition-art-frame">
+                <Image src={coast} alt="AI concept artwork: a rugged coastline beneath a dramatic sky. Not a production still." widths={[480, 800, 1120, 1600]} sizes="(max-width: 42rem) 92vw, 55vw" format="webp" quality={80} loading="lazy" />
+                <h3 class="edition-project-title"><span class="edition-title-divine">Divine</span> <span class="edition-title-intervention">Intervention</span></h3>
+              </div>
+              <figcaption>AI concept artwork</figcaption>
+            </figure>
+            <details class="edition-details"><summary><span>About Divine Intervention</span><span aria-hidden="true">+</span></summary><div><p>Production details, synopsis and trailer will be added when approved material is available.</p><p>The image is a website concept only. It does not depict an actual production or confirmed story setting.</p></div></details>
+          </article>
+          <article class="edition-project edition-project--blitches" id="blitches">
+            <figure class="edition-art edition-art--blitches">
+              <div class="edition-art-frame">
+                <Image src={woodland} alt="AI concept artwork: a shadowed woodland with mist between the trees. Not a production still." widths={[400, 640, 880, 1120]} sizes="(max-width: 42rem) 84vw, 37vw" format="webp" quality={80} loading="lazy" />
+                <h3 class="edition-project-title">Blitches</h3>
+              </div>
+              <figcaption><span>AI concept artwork</span><span>Provisional selection</span></figcaption>
+            </figure>
+            <details class="edition-details"><summary><span>About Blitches</span><span aria-hidden="true">+</span></summary><div><p>Provisional inclusion. Project information and trailer link await confirmation. The AI woodland study is not a production still or confirmed story setting.</p></div></details>
+          </article>
+        </div>
+      </section>
+      <section class="edition-studio" id="studio" aria-labelledby="edition-studio-title">
+        <h2 id="edition-studio-title">Out of the Triangle is an independent studio developing original films and television series.</h2>
+        <div id="contact"><h3>Contact</h3><p>Enquiry details to follow.</p></div>
+      </section>
+    </main>
+    <footer class="edition-footer"><p>Editorial direction preview.<br />Concept artwork and provisional identity.</p><a href="/">View current homepage</a><a href="#top">Back to top</a></footer>
+  </div>
+  <script src="../../scripts/editorial.ts"></script>
+</BaseLayout>

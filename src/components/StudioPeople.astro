@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import { studioContent } from "../data/studio";
+import TitleReveal from "./TitleReveal.astro";
+import "../styles/studio-content.css";
+---
+
+<section class="studio-people" id="people" aria-labelledby="people-title">
+  <div class="studio-people__inner">
+    <header class="studio-people__intro">
+      <TitleReveal id="people-title" text="Behind the stories." mode="words"><span class="title-reveal__word" data-reveal-unit>Behind</span><br /><span class="title-reveal__word" data-reveal-unit>the</span>{" "}<span class="title-reveal__word" data-reveal-unit>stories.</span></TitleReveal>
+      <div class="studio-people__statement">
+        {studioContent.statement.map(paragraph => <p>{paragraph}</p>)}
+        {!studioContent.statementApproved && <small class="studio-content-note">Draft studio statement · For review</small>}
+      </div>
+    </header>
+    {studioContent.people.length ? (
+      <div class="studio-people__profiles">
+        {studioContent.people.map(person => (
+          <article class="studio-person" aria-label={`${person.name}, ${person.role}`}>
+            {person.portrait ? (
+              <Image class="studio-person__portrait" src={person.portrait} alt={person.name} widths={[400, 640, 960]} sizes="(max-width: 48rem) 90vw, 32vw" format="webp" loading="lazy" />
+            ) : (
+              <div class="studio-person__portrait studio-person__portrait--pending"><span>Portrait forthcoming</span></div>
+            )}
+            <div class="studio-person__copy">
+              <h3>{person.name}</h3>
+              <p class="studio-person__role">{person.role}</p>
+              <p class="studio-person__biography">{person.biography}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="studio-people__preview">
+        <div class="studio-people__portrait-space" aria-hidden="true">
+          <span class="studio-people__portrait-label">Portraits<br />to come.</span>
+        </div>
+        <div class="studio-people__pending">
+          <h3>Meet the studio.</h3>
+          <p>This is where we’ll introduce the people behind Out of the Triangle, in their own words.</p>
+          <p class="studio-content-note">Preview: names, roles and biographies are awaiting approved material.</p>
+        </div>
+      </div>
+    )}
+  </div>
+</section>

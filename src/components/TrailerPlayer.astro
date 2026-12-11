@@ -1,0 +1,20 @@
+---
+import TrailerMedia from "./TrailerMedia.astro";
+import type { Trailer } from "../data/trailer";
+interface Props { trailer: Trailer; title: string; slug: string; }
+const { trailer, title, slug } = Astro.props;
+const id = `trailer-${slug}`;
+---
+
+<div class="trailer-player" data-trailer-player>
+  <a class="trailer-player__trigger" href={`/trailers/${slug}/`} data-trailer-trigger>Watch trailer<span class="trailer-player__accessible">: {title}</span></a>
+  <dialog class="trailer-dialog" id={id} aria-labelledby={`${id}-title`}>
+    <header class="trailer-dialog__header">
+      <h2 id={`${id}-title`}>{title}<span>Trailer</span></h2>
+      <button class="trailer-dialog__close" type="button" data-trailer-close autofocus>Close<span class="trailer-player__accessible"> trailer</span></button>
+    </header>
+    <TrailerMedia trailer={trailer} title={title} deferred />
+  </dialog>
+</div>
+
+<script src="../scripts/trailer-player.ts"></script>

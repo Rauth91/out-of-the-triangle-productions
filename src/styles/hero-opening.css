@@ -1,0 +1,32 @@
+@layer tokens {
+  .hero--studio-ident {
+    --hero-intro-hold: 3000ms;
+    --hero-intro-fade: 1800ms;
+    --hero-intro-ease: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+}
+
+@layer components {
+  @keyframes studio-identity-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Separate targets preserve the existing wordmark/mist stacking order. */
+    .hero--studio-ident :is(.hero-triangle, .hero-copy) {
+      animation: studio-identity-out var(--hero-intro-fade) var(--hero-intro-ease) var(--hero-intro-hold) 1 both;
+      animation-play-state: paused;
+    }
+
+    .hero--studio-ident[data-motion="running"] :is(.hero-triangle, .hero-copy) {
+      animation-play-state: running;
+    }
+
+    /* A failed or deliberately static film must keep its opening identity. */
+    .hero--studio-ident:is([data-motion="reduced"], [data-motion="unavailable"]) :is(.hero-triangle, .hero-copy) {
+      animation: none;
+      opacity: 1;
+    }
+  }
+}

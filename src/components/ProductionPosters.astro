@@ -1,0 +1,48 @@
+---
+import { Image } from "astro:assets";
+import ProductionGateway from "./ProductionGateway.astro";
+import TitleReveal from "./TitleReveal.astro";
+import { studioContent } from "../data/studio";
+import divinePoster from "../assets/posters/divine-intervention.png";
+import woodland from "../../outputs/concept-imagery/woodland-concept.png";
+import "../styles/production-posters.css";
+---
+
+<section class="poster-gallery" id="productions" aria-labelledby="productions-title">
+  <div class="poster-gallery__inner">
+    <header class="poster-gallery__header">
+      <TitleReveal id="productions-title" text="Productions." mode="type" />
+      <p>Original film.<br /><em>Original television.</em></p>
+    </header>
+    <div class="poster-gallery__pair">
+      <article class="poster-project poster-project--divine" id="divine-intervention" aria-labelledby="divine-title">
+        <figure class="film-poster">
+          <div class="film-poster__art film-poster__art--supplied">
+            <Image src={divinePoster} alt="Divine Intervention poster: two people collide in a forest amid a burst of blue light. Tagline: They ran for freedom. They found the future." widths={[320, 480, 640, 960, 1024]} sizes="(max-width: 22.5rem) calc(100vw - 2.5rem), (max-width: 41rem) 20rem, 22rem" format="webp" quality={85} loading="lazy" />
+            <h3 class="sr-only" id="divine-title">Divine Intervention</h3>
+          </div>
+          <figcaption>Poster preview</figcaption>
+        </figure>
+        <ProductionGateway production="divine" title="Divine Intervention" showPending={false} />
+        <details class="poster-project__details">
+          <summary aria-label="Project details: Divine Intervention"><span>Project details</span><span class="poster-project__symbol" aria-hidden="true">+</span></summary>
+          <div><p>Poster supplied for the website preview. Final synopsis, credits and trailer await approval.</p>{!studioContent.productions.divine.website && <p>Series website forthcoming.</p>}</div>
+        </details>
+      </article>
+      <article class="poster-project poster-project--blitches" id="blitches" aria-labelledby="blitches-title">
+        <figure class="film-poster">
+          <div class="film-poster__art">
+            <Image src={woodland} alt="AI woodland study with dark trees and mist. Concept artwork, not a production still or confirmed story setting." widths={[400, 640, 880, 1120]} sizes="(max-width: 42rem) 108vw, (max-width: 80rem) 47vw, 37.5rem" format="webp" quality={82} loading="lazy" />
+            <h3 class="film-poster__title" id="blitches-title">Blitches</h3>
+          </div>
+          <figcaption><span>AI poster concept</span><span>Provisional selection</span></figcaption>
+        </figure>
+        <ProductionGateway production="blitches" title="Blitches" showPending={false} />
+        <details class="poster-project__details">
+          <summary aria-label="Project details: Blitches"><span>Project details</span><span class="poster-project__symbol" aria-hidden="true">+</span></summary>
+          <div><p>Provisional inclusion. Production information and trailer await confirmation. This AI poster concept is not official production artwork or a confirmed story setting.</p>{!studioContent.productions.blitches.website && <p>Series website forthcoming.</p>}</div>
+        </details>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+@layer tokens {
+  .poster-gallery {
+    --poster-paper: var(--color-ivory);
+    --poster-ink: var(--color-night);
+    --poster-ground: var(--color-night);
+    --poster-text: var(--color-ivory);
+    --poster-quiet: var(--color-muted-dark);
+    --poster-section-space: clamp(1.5rem, 4svh, 3rem);
+    --poster-gallery-width: 76rem;
+    --poster-art-height: clamp(16rem, calc(100svh - 18rem), 32rem);
+    --poster-pair-width: calc(var(--poster-art-height) * 4 / 3 + var(--poster-pair-gap));
+    --poster-mobile-width: 20rem;
+    --poster-pair-gap: clamp(1.5rem, 3vw, 3rem);
+    --poster-header-gap: clamp(1.25rem, 3svh, 2rem);
+    --poster-heading: clamp(2.5rem, 7.2cqi, 3.25rem);
+    --poster-lede: clamp(1rem, 2.6cqi, 1.125rem);
+    --poster-heading-track: -0.065em;
+    --poster-ratio: 2 / 3;
+    --poster-inset: 6cqi;
+    --poster-italic-track: -0.045em;
+    --poster-title-leading: 0.94;
+    --poster-blitches-size: 23cqi;
+    --poster-blitches-bottom: 13cqi;
+    --poster-woodland-position: center;
+    --poster-caption-size: 0.75rem;
+    --poster-details-size: 0.875rem;
+    --poster-caption-gap: 0.5rem;
+    --poster-caption-wrap-height: calc(2.8em + var(--spacing-small));
+    --poster-gateway-gap: 0.5rem;
+    --poster-details-measure: 43ch;
+    --poster-shadow-strong: color-mix(in srgb, var(--poster-ink) 86%, transparent);
+    --poster-shadow-min: color-mix(in srgb, var(--poster-ink) 68%, transparent);
+    --poster-shadow-soft: color-mix(in srgb, var(--poster-ink) 6%, transparent);
+  }
+}
+
+@layer components {
+  .poster-gallery { background: var(--poster-ground); color: var(--poster-text); --focus-color: var(--poster-text); padding: var(--poster-section-space) var(--spacing-page); scroll-margin-top: var(--spacing-body); }
+  .poster-gallery__inner { max-width: var(--poster-gallery-width); margin-inline: auto; container-type: inline-size; }
+  .poster-gallery__header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: var(--spacing-medium); max-width: var(--poster-pair-width); margin-inline: auto; margin-bottom: var(--poster-header-gap); container-type: inline-size; }
+  .poster-gallery__header h2 { font-size: var(--poster-heading); font-weight: 650; letter-spacing: var(--poster-heading-track); line-height: 0.95; }
+  .poster-gallery__header p { font-size: var(--poster-lede); line-height: 1.2; padding-bottom: var(--spacing-small); }
+  .poster-gallery__header em { font-family: var(--font-serif); font-size: 1.35em; font-weight: 500; }
+  .poster-gallery__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--poster-pair-gap); max-width: var(--poster-pair-width); margin-inline: auto; }
+  .poster-project { min-width: 0; container-type: inline-size; scroll-margin-top: var(--spacing-large); }
+  .film-poster__art { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: var(--poster-ratio); background: var(--poster-ink); }
+  .film-poster__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .poster-project--blitches img { object-position: var(--poster-woodland-position); }
+  /* Titles occupy the guarded ends of each image; the middle retains the artwork's light. */
+  .film-poster__art::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(var(--poster-shadow-strong), var(--poster-shadow-min) 35%, var(--poster-shadow-soft) 65%, var(--poster-shadow-min)); }
+  .film-poster__art--supplied img { object-fit: contain; }
+  .film-poster__art--supplied::after { content: none; }
+  .poster-project--blitches .film-poster__art::after { background: linear-gradient(var(--poster-shadow-min), var(--poster-shadow-soft) 35%, var(--poster-shadow-min) 65%, var(--poster-shadow-strong)); }
+  .film-poster__title { position: absolute; z-index: 2; left: var(--poster-inset); right: var(--poster-inset); color: var(--poster-paper); text-align: center; line-height: var(--poster-title-leading); text-wrap: nowrap; }
+  .poster-project--blitches .film-poster__title { top: auto; bottom: var(--poster-blitches-bottom); font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: var(--poster-blitches-size); letter-spacing: var(--poster-italic-track); }
+  .film-poster figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-small) var(--spacing-body); margin-top: var(--poster-caption-gap); font-size: var(--poster-caption-size); color: var(--poster-quiet); line-height: 1.4; }
+  .poster-project .production-gateway { margin-top: var(--poster-gateway-gap); }
+  .poster-project__details { margin-top: var(--spacing-small); font-size: var(--poster-details-size); }
+  .poster-project__details summary { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-body); min-height: var(--target-size); list-style: none; }
+  .poster-project__details summary::-webkit-details-marker { display: none; }
+  .poster-project__details summary > span:first-child { text-decoration: underline; text-underline-offset: var(--focus-offset); }
+  .poster-project__symbol { font-size: var(--text-editorial); }
+  .poster-project__details[open] .poster-project__symbol { transform: rotate(45deg); }
+  .poster-project__details > div { max-width: var(--poster-details-measure); padding-block: var(--spacing-small) var(--spacing-body); color: var(--poster-quiet); line-height: 1.6; }
+  .poster-project__details p + p { margin-top: var(--spacing-body); }
+
+  @container (max-width: 38rem) {
+    .poster-gallery__header { display: block; }
+    .poster-gallery__header p { margin-top: var(--spacing-body); }
+    .poster-gallery__pair { grid-template-columns: minmax(0, 1fr); max-width: var(--poster-mobile-width); }
+  }
+
+  @container (max-width: 16rem) {
+    .film-poster figcaption { min-height: var(--poster-caption-wrap-height); }
+  }
+}
