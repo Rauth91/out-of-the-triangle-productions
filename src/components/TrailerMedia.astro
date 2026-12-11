@@ -1,9 +1,15 @@
 ---
+import { sitePath } from "../lib/site-path";
 import { approvedTrailer, type Trailer } from "../data/trailer";
 import "../styles/trailer-player.css";
 interface Props { trailer: Trailer; title: string; deferred?: boolean; }
 const { title, deferred = false } = Astro.props;
-const trailer = approvedTrailer(Astro.props.trailer)!;
+const approved = approvedTrailer(Astro.props.trailer)!;
+const trailer = {
+  ...approved,
+  src: sitePath(approved.src),
+  captions: { ...approved.captions, src: sitePath(approved.captions.src) },
+};
 ---
 
 <div class="trailer-media" data-trailer-media>

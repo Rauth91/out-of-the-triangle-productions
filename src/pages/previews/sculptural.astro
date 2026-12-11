@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../../lib/site-path";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/sculptural.css";
 const mark = "M500 22 978 850H664L500 567 336 850H22ZM500 62 55 830H324L500 526 676 830H945Z";
@@ -6,11 +7,11 @@ const mark = "M500 22 978 850H664L500 567 336 850H22ZM500 62 55 830H324L500 526 
 <BaseLayout title="Sculptural Cinema · Motion preview" description="A separate motion study for the Out of the Triangle Productions homepage.">
   <div class="sculptural-preview">
     <header class="site-header sculpture-header">
-      <a class="brand" href="/" aria-label="Out of the Triangle Productions, current homepage">
+      <a class="brand" href={sitePath("/")} aria-label="Out of the Triangle Productions, current homepage">
         <svg class="brand__mark" viewBox="0 0 48 42" aria-hidden="true"><path d="M3 39 24 3l21 36H32l-8-14-8 14Z" /></svg>
         <span class="brand__name">Out of the Triangle</span><span class="brand__descriptor">Productions</span>
       </a>
-      <nav aria-label="Primary navigation"><a href="/#productions">Productions</a><a href="/#studio">Studio</a><a href="/#contact">Contact</a></nav>
+      <nav aria-label="Primary navigation"><a href={sitePath("/#productions")}>Productions</a><a href={sitePath("/#studio")}>Studio</a><a href={sitePath("/#contact")}>Contact</a></nav>
     </header>
     <main id="main-content" tabindex="-1">
       <section class="sculpture-hero" aria-labelledby="sculpture-title" data-motion="loading">
@@ -34,12 +35,12 @@ const mark = "M500 22 978 850H664L500 567 336 850H22ZM500 62 55 830H324L500 526 
         </div>
         <div class="sculpture-controls">
           <button class="sculpture-toggle" type="button" hidden><span aria-hidden="true" data-motion-icon>Ⅱ</span><span data-motion-label>Pause light</span></button>
-          <a class="sculpture-explore" href="/#productions">Explore productions</a>
+          <a class="sculpture-explore" href={sitePath("/#productions")}>Explore productions</a>
         </div>
       </section>
       <aside class="sculpture-preview-note" aria-label="About this prototype">
         <div><h2>Sculptural cinema.</h2><p>A moving-light study. The triangle and lettering stay still.</p></div>
-        <a href="/">Back to current homepage <span aria-hidden="true">↗</span></a>
+        <a href={sitePath("/")}>Back to current homepage <span aria-hidden="true">↗</span></a>
         <small>Hero prototype only. Provisional logo geometry.</small>
       </aside>
     </main>

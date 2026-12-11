@@ -39,7 +39,7 @@ test("modal and fallback markup retain controls, captions, transcript and no aut
   assert.match(media, /deferred \? undefined : trailer\.src/);
   assert.match(player, /<dialog[^>]+aria-labelledby/);
   assert.match(player, /data-trailer-close autofocus/);
-  assert.match(player, /href=\{`\/trailers\/\$\{slug\}\//);
+  assert.match(player, /href=\{sitePath\(`\/trailers\/\$\{slug\}\//);
   assert.match(route, /return trailer \?/);
   assert.doesNotMatch(media + player, /\bautoplay\b|<iframe|<script[^>]+https:/);
 });
